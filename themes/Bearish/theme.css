@@ -1,0 +1,1099 @@
+/*
+  Bearish — a calm, paper-white light theme for Obsidian
+  Inspired by the Bear app's writing experience and its Red Graphite palette.
+  Original work; no code copied from other themes.
+
+  Optional: install the "Style Settings" plugin to tweak line width,
+  heading colour and status bar.
+*/
+
+/* @settings
+name: Bearish
+id: bearish
+settings:
+    -
+        id: bearish-layout
+        title: Layout
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: file-line-width
+        title: Line width
+        description: Maximum width of the note column
+        type: variable-number-slider
+        default: 720
+        min: 520
+        max: 1100
+        step: 10
+        format: px
+    -
+        id: bearish-appearance
+        title: Appearance
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: bearish-red-headings
+        title: Red headings
+        description: Colour headings in the accent colour instead of graphite
+        type: class-toggle
+    -
+        id: bearish-hide-status-bar
+        title: Hide status bar
+        type: class-toggle
+    -
+        id: bearish-flat-tabs
+        title: Flat tab bar
+        description: Remove tab backgrounds and show only an accent underline on the active tab
+        type: class-toggle
+    -
+        id: bearish-explorer-bg
+        title: Sidebar pane background
+        description: Use a custom background colour for the file explorer and all other sidebar panes
+        type: class-toggle
+        default: true
+    -
+        id: bearish-ribbon-bg
+        title: Ribbon background
+        description: Colour the ribbon (icon bar on the left) with the pane colour
+        type: class-toggle
+        default: true
+    -
+        id: bearish-panes-bg
+        title: Editor pane background
+        description: Colour the main editor area, tab bar and all remaining panes with the pane colour
+        type: class-toggle
+    -
+        id: bearish-titlebar-bg
+        title: Top bar background
+        description: Colour the whole top row (title bar) with the pane colour. Note tabs keep the editor background.
+        type: class-toggle
+        default: true
+    -
+        id: bearish-tabbar-bg
+        title: Tab bar background
+        description: Colour the tab bar of the notes with the pane colour
+        type: class-toggle
+        default: true
+    -
+        id: bearish-explorer-bg-color
+        title: Pane background colour
+        description: Used for sidebar, ribbon and editor panes. Texts, icons and lines switch to light shades on coloured areas, so choose a dark colour.
+        type: variable-color
+        format: hex
+        default: '#282C2E'
+*/
+
+/* ==========================================================================
+   1. Foundation: typography, shape, layout (both colour schemes)
+   ========================================================================== */
+
+body {
+  /* Fonts — theme-level defaults; user fonts in Settings still win */
+  --font-text-theme: "Avenir Next", "Avenir", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-monospace-theme: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", ui-monospace, monospace;
+
+  /* Accent — Bear red #D05A58 (hsl 1 56% 58%). Settings → Appearance → Accent still overrides. */
+  --accent-h: 1;
+  --accent-s: 56%;
+  --accent-l: 58%;
+
+  /* Shape: soft and round, like Bear */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+
+  /* Reading rhythm */
+  --line-height-normal: 1.65;
+  --line-height-tight: 1.35;
+  --p-spacing: 0.95rem;
+  --file-line-width: 720px;
+  --file-margins: var(--size-4-8);
+
+  /* Headings */
+  --h1-size: 1.75em;
+  --h2-size: 1.4em;
+  --h3-size: 1.2em;
+  --h4-size: 1.05em;
+  --h5-size: 1em;
+  --h6-size: 0.9em;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 650;
+  --h4-weight: 650;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.25;
+  --h2-line-height: 1.3;
+  --h3-line-height: 1.35;
+  --h4-line-height: 1.4;
+  --h5-line-height: var(--line-height-normal);
+  --h6-line-height: var(--line-height-normal);
+  --h1-style: normal;
+  --h2-style: normal;
+  --h3-style: normal;
+  --h4-style: normal;
+  --h5-style: normal;
+  --h6-style: normal;
+  --h1-variant: normal;
+  --h2-variant: normal;
+  --h3-variant: normal;
+  --h4-variant: normal;
+  --h5-variant: normal;
+  --h6-variant: normal;
+
+  --inline-title-size: 1.9em;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.2;
+  --inline-title-style: normal;
+  --inline-title-variant: normal;
+
+  --bold-weight: 650;
+  --italic-color: inherit;
+
+  /* Lists */
+  --list-indent: 2em;
+  --list-spacing: 0.1em;
+
+  /* Icons: thin and quiet */
+  --icon-stroke: 1.6px;
+  --icon-opacity: 0.65;
+  --icon-opacity-hover: 0.95;
+  --icon-opacity-active: 1;
+
+  /* Dividers */
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --hr-thickness: 2px;
+
+  /* Tags: tinted capsules */
+  --tag-size: 1em;
+  --tag-weight: 400;
+  --tag-radius: 10px;
+  --tag-padding-x: 0.55em;
+  --tag-padding-y: 0.18em;
+  --tag-border-width: 1px;
+  --tag-decoration: none;
+  --tag-decoration-hover: none;
+
+  /* Checkboxes: round, like Bear's todos */
+  --checkbox-radius: 50%;
+  --checkbox-size: 1.1em;
+  --checklist-done-decoration: line-through;
+
+  /* Callouts */
+  --callout-radius: var(--radius-m);
+  --callout-padding: var(--size-4-3) var(--size-4-3) var(--size-4-3) var(--size-4-6);
+  --callout-title-weight: 650;
+
+  /* Blockquote */
+  --blockquote-border-thickness: 3px;
+  --blockquote-style: normal;
+  --blockquote-font-style: normal;
+
+  /* Code */
+  --code-size: 0.86em;
+
+  /* Tables */
+  --table-border-width: 1px;
+  --table-header-weight: 650;
+  --table-header-size: 0.92em;
+  --table-text-size: 0.96em;
+
+  /* Links */
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-opacity: 0.85;
+  --link-unresolved-decoration-style: dashed;
+
+  /* Status bar: floats, no chrome */
+  --status-bar-font-size: 0.78rem;
+  --status-bar-radius: var(--radius-m) 0 0 0;
+
+  /* Navigation */
+  --nav-item-size: 0.9rem;
+  --nav-item-weight: 500;
+  --nav-item-weight-hover: 500;
+  --nav-item-weight-active: 600;
+  --nav-indentation-guide-width: 1px;
+
+  /* Tabs */
+  --tab-font-size: 0.86rem;
+  --tab-font-weight: 500;
+  --tab-radius: var(--radius-m);
+  --tab-radius-active: var(--radius-m) var(--radius-m) 0 0;
+
+  /* Properties */
+  --metadata-label-font-size: 0.82rem;
+  --metadata-input-font-size: 0.9rem;
+  --metadata-property-radius: var(--radius-s);
+
+  /* Embeds */
+  --embed-padding: 0 0 0 var(--size-4-5);
+  --embed-border-left: 2px solid hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.55);
+  --embed-border-right: none;
+  --embed-border-top: none;
+  --embed-border-bottom: none;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   2. Colour: Bearish Light (graphite on paper, Bear red accent)
+   ========================================================================== */
+
+.theme-light {
+  /* Base scale — cool graphite greys */
+  --color-base-00: #ffffff;
+  --color-base-05: #fcfcfc;
+  --color-base-10: #f7f7f8;
+  --color-base-20: #f1f1f3;
+  --color-base-25: #e8e8eb;
+  --color-base-30: #e1e1e5;
+  --color-base-35: #d2d2d7;
+  --color-base-40: #bcbcc3;
+  --color-base-50: #9d9da5;
+  --color-base-60: #76767e;
+  --color-base-70: #595960;
+  --color-base-100: #26262b;
+
+  --mono-rgb-0: 255, 255, 255;
+  --mono-rgb-100: 38, 38, 43;
+
+  /* Palette (Bear-flavoured) */
+  --color-red: #dd4c4f;
+  --color-red-rgb: 221, 76, 79;
+  --color-orange: #e8883a;
+  --color-orange-rgb: 232, 136, 58;
+  --color-yellow: #e5b422;
+  --color-yellow-rgb: 229, 180, 34;
+  --color-green: #3f9d63;
+  --color-green-rgb: 63, 157, 99;
+  --color-cyan: #2aa3a8;
+  --color-cyan-rgb: 42, 163, 168;
+  --color-blue: #3d84d6;
+  --color-blue-rgb: 61, 132, 214;
+  --color-purple: #8a64c8;
+  --color-purple-rgb: 138, 100, 200;
+  --color-pink: #d4558f;
+  --color-pink-rgb: 212, 85, 143;
+
+  /* Surfaces */
+  --background-primary: #ffffff;
+  --background-primary-alt: #f7f7f8;
+  --background-secondary: #f4f4f6;
+  --background-secondary-alt: #fafafb;
+
+  --background-modifier-hover: rgba(38, 38, 43, 0.055);
+  --background-modifier-active-hover: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.14);
+  --background-modifier-border: #e6e6ea;
+  --background-modifier-border-hover: #d6d6dc;
+  --background-modifier-border-focus: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.55);
+  --background-modifier-form-field: #ffffff;
+  --background-modifier-cover: rgba(244, 244, 246, 0.85);
+  --background-modifier-message: rgba(38, 38, 43, 0.92);
+  --background-modifier-success: var(--color-green);
+  --background-modifier-error: #cf3b3e;
+  --background-modifier-error-rgb: 207, 59, 62;
+  --background-modifier-error-hover: #bf3033;
+  --background-modifier-box-shadow: rgba(38, 38, 43, 0.12);
+
+  /* Text */
+  --text-normal: #2c2c31;
+  --text-muted: #6b6b73;
+  --text-faint: #a3a3ab;
+  --text-on-accent: #ffffff;
+  --text-error: #cf3b3e;
+  --text-warning: var(--color-orange);
+  --text-success: var(--color-green);
+  --text-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --text-accent-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 7%));
+  --text-selection: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.2);
+  --text-highlight-bg: rgba(255, 207, 64, 0.42);
+  --text-highlight-bg-active: rgba(255, 170, 40, 0.5);
+  --caret-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+
+  /* Interactive */
+  --interactive-normal: #ffffff;
+  --interactive-hover: #f4f4f6;
+  --interactive-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --interactive-accent-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 5%));
+  --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+
+  /* Headings */
+  --heading-formatting: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.55);
+  --h1-color: var(--text-normal);
+  --h2-color: var(--text-normal);
+  --h3-color: var(--text-normal);
+  --h4-color: var(--text-normal);
+  --h5-color: var(--text-muted);
+  --h6-color: var(--text-muted);
+  --inline-title-color: var(--text-normal);
+
+  /* Inline formatting */
+  --bold-color: var(--text-normal);
+
+  /* Links */
+  --link-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --link-color-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 8%));
+  --link-external-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --link-external-color-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 8%));
+  --link-unresolved-color: hsl(var(--accent-h), calc(var(--accent-s) - 18%), calc(var(--accent-l) + 6%));
+  --link-unresolved-decoration-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.4);
+
+  /* Tags */
+  --tag-color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 6%));
+  --tag-color-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 12%));
+  --tag-background: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.11);
+  --tag-background-hover: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.2);
+  --tag-border-color: transparent;
+  --tag-border-color-hover: transparent;
+
+  /* Lists */
+  --list-marker-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.85);
+  --list-marker-color-hover: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --list-marker-color-collapsed: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --indentation-guide-color: #ebebee;
+  --indentation-guide-color-active: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.45);
+
+  /* Checkboxes */
+  --checkbox-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --checkbox-color-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 5%));
+  --checkbox-border-color: #b9b9c1;
+  --checkbox-border-color-hover: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --checkbox-marker-color: #ffffff;
+  --checklist-done-color: var(--text-faint);
+
+  /* Blockquote, rule, embeds */
+  --blockquote-border-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.5);
+  --blockquote-color: var(--text-muted);
+  --blockquote-background-color: transparent;
+  --hr-color: #e6e6ea;
+  --embed-background: transparent;
+
+  /* Code */
+  --code-background: #f3f3f5;
+  --code-normal: #4a4a52;
+  --code-comment: #a3a3ab;
+  --code-function: #3d7ed0;
+  --code-important: #e07b2c;
+  --code-keyword: #d2454f;
+  --code-operator: #c9558a;
+  --code-property: #2c9aa0;
+  --code-punctuation: #85858d;
+  --code-string: #3a9560;
+  --code-tag: #d2454f;
+  --code-value: #8a64c8;
+
+  /* Tables */
+  --table-border-color: #e6e6ea;
+  --table-header-background: #f7f7f8;
+  --table-header-background-hover: #f1f1f3;
+  --table-header-border-color: #e1e1e5;
+  --table-header-color: var(--text-normal);
+  --table-row-alt-background: transparent;
+  --table-row-background-hover: #fafafb;
+
+  /* Properties (frontmatter) */
+  --metadata-label-text-color: var(--text-faint);
+  --metadata-input-text-color: var(--text-muted);
+  --metadata-divider-color: transparent;
+  --metadata-border-color: transparent;
+  --metadata-property-background-hover: rgba(38, 38, 43, 0.045);
+
+  /* Chrome: title bar, ribbon, sidebars, tabs */
+  --titlebar-background: #f4f4f6;
+  --titlebar-background-focused: #f4f4f6;
+  --titlebar-text-color: var(--text-faint);
+  --titlebar-text-color-focused: var(--text-muted);
+  --titlebar-text-color-highlighted: var(--text-normal);
+  --ribbon-background: #f4f4f6;
+  --ribbon-background-collapsed: #ffffff;
+  --divider-color: #e6e6ea;
+  --divider-color-hover: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+
+  --icon-color: var(--text-muted);
+  --icon-color-hover: var(--text-normal);
+  --icon-color-active: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --icon-color-focused: var(--text-normal);
+
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-color-selected: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 6%));
+  --nav-item-color-highlighted: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --nav-item-background-hover: rgba(38, 38, 43, 0.055);
+  --nav-item-background-active: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.13);
+  --nav-item-background-selected: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.13);
+  --nav-collapse-icon-color: var(--text-faint);
+  --nav-collapse-icon-color-collapsed: var(--text-faint);
+  --nav-indentation-guide-color: #e6e6ea;
+
+  --tab-container-background: #f4f4f6;
+  --tab-background-active: #ffffff;
+  --tab-text-color: var(--text-faint);
+  --tab-text-color-active: var(--text-muted);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--text-normal);
+  --tab-text-color-focused-highlighted: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --tab-outline-color: #e6e6ea;
+  --tab-divider-color: #e6e6ea;
+
+  --status-bar-background: transparent;
+  --status-bar-border-color: transparent;
+  --status-bar-text-color: var(--text-faint);
+
+  /* Floating surfaces */
+  --modal-background: #ffffff;
+  --modal-border-color: #e1e1e5;
+  --modal-border-width: 1px;
+  --modal-radius: var(--radius-l);
+  --prompt-border-color: #e1e1e5;
+  --prompt-border-width: 1px;
+  --popover-border-width: 1px;
+  --shadow-s: 0 1px 2px rgba(38, 38, 43, 0.05), 0 2px 6px rgba(38, 38, 43, 0.05);
+  --shadow-l: 0 8px 28px rgba(38, 38, 43, 0.14), 0 2px 6px rgba(38, 38, 43, 0.06);
+
+  /* Scrollbars */
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(38, 38, 43, 0.12);
+  --scrollbar-active-thumb-bg: rgba(38, 38, 43, 0.24);
+
+  /* Form controls */
+  --toggle-border-width: 2px;
+  --slider-thumb-border-color: #d2d2d7;
+  --slider-track-background: #e1e1e5;
+
+  /* Graph */
+  --graph-line: #dcdce1;
+  --graph-node: #9d9da5;
+  --graph-node-unresolved: #c9c9d0;
+  --graph-node-focused: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --graph-node-tag: #e8883a;
+  --graph-node-attachment: #3d84d6;
+  --graph-text: var(--text-muted);
+
+  /* Canvas */
+  --canvas-background: #fafafb;
+  --canvas-card-label-color: var(--text-faint);
+  --canvas-dot-pattern: #d8d8de;
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   3. Components
+   ========================================================================== */
+
+/* --- Coloured headings (opt-in) ----------------------------------------- */
+body.bearish-red-headings {
+  --h1-color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 4%));
+  --h2-color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 4%));
+  --h3-color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 4%));
+  --inline-title-color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 4%));
+}
+
+/* --- Coloured panes: sidebars, ribbon, editor area (each opt-in) ---------- */
+/* Backgrounds (incl. the top strip of the sidebars and the vault profile) */
+body.bearish-explorer-bg :is(.mod-left-split, .mod-right-split),
+body.bearish-explorer-bg :is(.mod-left-split, .mod-right-split) .workspace-tabs,
+body.bearish-explorer-bg :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container-inner,
+body.bearish-explorer-bg .workspace-sidedock-vault-profile,
+body.bearish-explorer-bg .workspace-drawer-vault-switcher,
+body.bearish-explorer-bg .mod-left-split .workspace-leaf-content,
+body.bearish-explorer-bg .mod-right-split .workspace-leaf-content,
+body.bearish-explorer-bg .mod-left-split .workspace-tab-header-container,
+body.bearish-explorer-bg .mod-right-split .workspace-tab-header-container,
+body.bearish-ribbon-bg .workspace-ribbon,
+body.bearish-panes-bg .workspace-split.mod-root .workspace-leaf-content,
+body.bearish-panes-bg .workspace-split.mod-root .workspace-tab-header-container {
+  background-color: var(--bearish-explorer-bg-color, #282C2E);
+}
+
+/* Inverted foreground: light texts, icons and lines on the coloured areas.
+   Derived variables are restated because var() is resolved where it is declared. */
+body.bearish-explorer-bg :is(.mod-left-split, .mod-right-split),
+body.bearish-ribbon-bg .workspace-ribbon,
+body.bearish-panes-bg .workspace-split.mod-root {
+  --background-primary: var(--bearish-explorer-bg-color, #282C2E);
+  --background-secondary: var(--bearish-explorer-bg-color, #282C2E);
+  --text-normal: #e8eaeb;
+  --text-muted: #b6bcbf;
+  --text-faint: #838b8f;
+  --icon-color: #b6bcbf;
+  --icon-color-hover: #e8eaeb;
+  --icon-color-focused: #e8eaeb;
+  --icon-color-active: hsl(var(--accent-h), var(--accent-s), 68%);
+  --nav-item-color: #b6bcbf;
+  --nav-item-color-hover: #e8eaeb;
+  --nav-item-color-active: #e8eaeb;
+  --nav-item-color-selected: #e8eaeb;
+  --nav-collapse-icon-color: #838b8f;
+  --nav-collapse-icon-color-collapsed: #838b8f;
+  --tab-text-color: #838b8f;
+  --tab-text-color-focused: #b6bcbf;
+  --tab-text-color-focused-active: #e8eaeb;
+  --tab-text-color-active: #e8eaeb;
+  --divider-color: rgba(255, 255, 255, 0.12);
+  --tab-outline-color: rgba(255, 255, 255, 0.12);
+  --background-modifier-border: rgba(255, 255, 255, 0.14);
+  --background-modifier-border-hover: rgba(255, 255, 255, 0.22);
+  --background-modifier-hover: rgba(255, 255, 255, 0.08);
+  --nav-item-background-hover: rgba(255, 255, 255, 0.08);
+  --nav-item-background-active: rgba(255, 255, 255, 0.12);
+  --nav-item-background-selected: rgba(255, 255, 255, 0.12);
+  --code-normal: #d4d8da;
+  --hr-color: rgba(255, 255, 255, 0.14);
+  --blockquote-border-color: rgba(255, 255, 255, 0.2);
+  --table-border-color: rgba(255, 255, 255, 0.14);
+  --indentation-guide-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-normal);
+}
+
+body.bearish-ribbon-bg .workspace-ribbon {
+  --ribbon-background: var(--bearish-explorer-bg-color, #282C2E);
+  --ribbon-background-collapsed: var(--bearish-explorer-bg-color, #282C2E);
+}
+
+/* Vault name (bottom of the left sidebar): light on the coloured background */
+body.bearish-explorer-bg :is(.workspace-sidedock-vault-profile, .workspace-drawer-vault-switcher) {
+  color: #e8eaeb;
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+body.bearish-explorer-bg :is(.workspace-drawer-vault-name, .workspace-drawer-vault-switcher-name),
+body.bearish-explorer-bg .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-name, .clickable-icon, .svg-icon) {
+  color: #e8eaeb;
+}
+
+/* Hovered and selected buttons: no fill, the icon (and label) turns white */
+body.bearish-explorer-bg :is(.mod-left-split, .mod-right-split) :is(.clickable-icon, .workspace-tab-header):is(:hover, .is-active),
+body.bearish-explorer-bg .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher, .workspace-drawer-active-vault, .clickable-icon):hover,
+body.bearish-panes-bg .workspace-split.mod-root :is(.clickable-icon, .workspace-tab-header):is(:hover, .is-active),
+body.bearish-ribbon-bg .workspace-ribbon :is(.side-dock-ribbon-action, .clickable-icon):is(:hover, .is-active) {
+  background-color: transparent;
+  --icon-color: #ffffff;
+  --icon-color-hover: #ffffff;
+  --icon-color-focused: #ffffff;
+  --icon-color-active: #ffffff;
+  --tab-text-color: #ffffff;
+  --tab-text-color-focused: #ffffff;
+  --tab-text-color-active: #ffffff;
+  --tab-text-color-focused-active: #ffffff;
+  color: #ffffff;
+}
+
+body.bearish-explorer-bg :is(.mod-left-split, .mod-right-split) :is(.clickable-icon, .workspace-tab-header):is(:hover, .is-active) :is(.svg-icon, .workspace-tab-header-inner-title),
+body.bearish-panes-bg .workspace-split.mod-root :is(.clickable-icon, .workspace-tab-header):is(:hover, .is-active) :is(.svg-icon, .workspace-tab-header-inner-title),
+body.bearish-explorer-bg .workspace-sidedock-vault-profile :is(.workspace-drawer-vault-switcher, .workspace-drawer-active-vault, .clickable-icon):hover :is(.svg-icon, .workspace-drawer-vault-name),
+body.bearish-ribbon-bg .workspace-ribbon :is(.side-dock-ribbon-action, .clickable-icon):is(:hover, .is-active) .svg-icon {
+  color: #ffffff;
+  stroke: currentColor;
+}
+
+/* --- Status bar --------------------------------------------------------- */
+body.bearish-hide-status-bar .status-bar {
+  display: none;
+}
+
+.status-bar {
+  border-top: none;
+  backdrop-filter: blur(6px);
+}
+
+/* --- Note title: more air, Bear-like ------------------------------------ */
+.inline-title {
+  margin-bottom: 0.4em;
+  letter-spacing: -0.01em;
+}
+
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .cm-header-1 {
+  letter-spacing: -0.01em;
+}
+
+.markdown-rendered h1 {
+  margin-block-start: 1.2em;
+  margin-block-end: 0.4em;
+}
+
+.markdown-rendered h2 {
+  margin-block-start: 1.1em;
+  margin-block-end: 0.35em;
+}
+
+.markdown-rendered h3,
+.markdown-rendered h4 {
+  margin-block-start: 1em;
+  margin-block-end: 0.3em;
+}
+
+.markdown-rendered h6 {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* --- Inline code: soft grey chip ---------------------------------------- */
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
+  border-radius: var(--radius-s);
+  padding: 0.1em 0.38em;
+}
+
+.markdown-rendered pre {
+  border-radius: var(--radius-m);
+  border: 1px solid var(--background-modifier-border);
+}
+
+/* --- Highlights --------------------------------------------------------- */
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  border-radius: 3px;
+  padding: 0.05em 0.15em;
+  color: inherit;
+}
+
+/* --- Blockquote --------------------------------------------------------- */
+.markdown-rendered blockquote {
+  padding-block: 0.1em;
+  padding-inline-start: 1.1em;
+}
+
+/* --- Tags --------------------------------------------------------------- */
+.tag:hover,
+a.tag:hover {
+  text-decoration: none;
+}
+
+/* --- Callouts: borderless tinted cards ---------------------------------- */
+.callout {
+  --callout-border-width: 0;
+  --callout-border-opacity: 0;
+  --callout-blend-mode: normal;
+  background-color: var(--callout-bg, rgba(var(--callout-color), 0.09));
+  border-left: 3px solid rgba(var(--callout-color), 0.75);
+}
+
+/* Pastel backgrounds per callout type (light) */
+.theme-light .callout[data-callout="note"] { --callout-bg: #e8effc; }
+.theme-light .callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) { --callout-bg: #e0f4f6; }
+.theme-light .callout:is([data-callout="info"], [data-callout="todo"]) { --callout-bg: #e3f0fb; }
+.theme-light .callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) { --callout-bg: #dff5f2; }
+.theme-light .callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) { --callout-bg: #e4f5e6; }
+.theme-light .callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) { --callout-bg: #fdf3dc; }
+.theme-light .callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) { --callout-bg: #fde8d6; }
+.theme-light .callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) { --callout-bg: #fbe3e3; }
+.theme-light .callout:is([data-callout="danger"], [data-callout="error"]) { --callout-bg: #fadde1; }
+.theme-light .callout[data-callout="bug"] { --callout-bg: #fbe0ea; }
+.theme-light .callout[data-callout="example"] { --callout-bg: #ece6f8; }
+.theme-light .callout:is([data-callout="quote"], [data-callout="cite"]) { --callout-bg: #eeeeee; }
+
+/* Pastel backgrounds per callout type (dark: muted so text stays readable) */
+.theme-dark .callout[data-callout="note"] { --callout-bg: #232c40; }
+.theme-dark .callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) { --callout-bg: #1f3438; }
+.theme-dark .callout:is([data-callout="info"], [data-callout="todo"]) { --callout-bg: #213242; }
+.theme-dark .callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) { --callout-bg: #1f3535; }
+.theme-dark .callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) { --callout-bg: #223526; }
+.theme-dark .callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) { --callout-bg: #3b3422; }
+.theme-dark .callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) { --callout-bg: #3d2f23; }
+.theme-dark .callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"]) { --callout-bg: #3d2626; }
+.theme-dark .callout:is([data-callout="danger"], [data-callout="error"]) { --callout-bg: #3d242a; }
+.theme-dark .callout[data-callout="bug"] { --callout-bg: #3c2432; }
+.theme-dark .callout[data-callout="example"] { --callout-bg: #2e2841; }
+.theme-dark .callout:is([data-callout="quote"], [data-callout="cite"]) { --callout-bg: #2d2d2d; }
+
+.callout-title {
+  gap: var(--size-4-2);
+}
+
+/* --- Task checkboxes: accent ring on hover ------------------------------ */
+input[type="checkbox"] {
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.markdown-rendered .task-list-item.is-checked,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="X"] {
+  color: var(--text-faint);
+}
+
+/* --- Tables ------------------------------------------------------------- */
+.markdown-rendered table {
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.markdown-rendered th {
+  letter-spacing: 0.01em;
+}
+
+/* --- File explorer & sidebars ------------------------------------------- */
+.nav-file-title,
+.nav-folder-title {
+  border-radius: var(--radius-m);
+  margin-bottom: 1px;
+}
+
+.nav-folder-title {
+  font-weight: 600;
+}
+
+.nav-file-title.is-active,
+.nav-file-title.is-active:hover {
+  font-weight: 600;
+}
+
+.tree-item-self.is-active,
+.tree-item-self.is-active:hover {
+  background-color: var(--nav-item-background-active);
+  color: var(--nav-item-color-selected);
+  border-radius: var(--radius-m);
+}
+
+.tree-item-self {
+  border-radius: var(--radius-m);
+}
+
+.tree-item-flair {
+  background-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.12);
+  color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 6%));
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.workspace-split.mod-left-split > .workspace-leaf-content,
+.workspace-split.mod-right-split > .workspace-leaf-content {
+  background-color: var(--background-secondary);
+}
+
+.nav-header .clickable-icon {
+  border-radius: var(--radius-m);
+}
+
+/* --- Tabs --------------------------------------------------------------- */
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
+
+body.bearish-flat-tabs {
+  --tab-background-active: transparent;
+  --tab-container-background: var(--background-primary);
+  --tab-outline-color: transparent;
+  --tab-divider-color: transparent;
+}
+
+body.bearish-flat-tabs .workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  border-radius: 0;
+}
+
+body.bearish-flat-tabs .workspace-tab-header-container {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* --- Buttons & inputs --------------------------------------------------- */
+button.mod-cta,
+.mod-cta {
+  font-weight: 600;
+  box-shadow: none;
+}
+
+button,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+.dropdown {
+  border-radius: var(--radius-m);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+select:focus,
+.dropdown:focus {
+  box-shadow: 0 0 0 3px hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.18);
+  border-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+}
+
+/* --- Menus, suggestions, command palette -------------------------------- */
+.menu {
+  border-radius: var(--radius-l);
+  padding: var(--size-4-2);
+}
+
+.menu-item {
+  border-radius: var(--radius-m);
+}
+
+.menu-item.selected:not(.is-disabled):not(.is-label),
+.menu-item:hover:not(.is-disabled):not(.is-label) {
+  background-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.12);
+}
+
+.suggestion-container,
+.prompt {
+  border-radius: var(--radius-l);
+}
+
+.suggestion-item {
+  border-radius: var(--radius-m);
+}
+
+.suggestion-item.is-selected {
+  background-color: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.12);
+}
+
+.suggestion-highlight {
+  color: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 6%));
+  font-weight: 600;
+}
+
+/* --- Search ------------------------------------------------------------- */
+.search-result-file-matched-text {
+  border-radius: 3px;
+}
+
+.search-result-file-title:hover {
+  background-color: var(--background-modifier-hover);
+}
+
+/* --- Toggles ------------------------------------------------------------ */
+.checkbox-container.is-enabled {
+  background-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+}
+
+/* --- Notices ------------------------------------------------------------ */
+.notice {
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-l);
+}
+
+/* --- Properties panel --------------------------------------------------- */
+.metadata-container {
+  margin-bottom: var(--size-4-4);
+}
+
+.metadata-property {
+  border-radius: var(--radius-s);
+}
+
+/* --- Footnotes & misc reading polish ------------------------------------ */
+.markdown-rendered .footnotes {
+  color: var(--text-muted);
+  font-size: 0.92em;
+}
+
+.markdown-rendered hr {
+  margin-block: 2em;
+  border-radius: 2px;
+}
+
+::selection {
+  background-color: var(--text-selection);
+}
+
+/* --- Printing ----------------------------------------------------------- */
+@media print {
+  body {
+    --background-primary: #ffffff;
+    --text-normal: #26262b;
+  }
+}
+
+/* --- File explorer: selected note in accent red with white text, finer lines - */
+.workspace-leaf-content[data-type="file-explorer"] {
+  --nav-indentation-guide-width: 0.5px;
+  --indentation-guide-width: 0.5px;
+}
+
+body.bearish-explorer-bg .workspace-leaf-content[data-type="file-explorer"] {
+  --nav-indentation-guide-color: rgba(255, 255, 255, 0.18);
+  --indentation-guide-color: rgba(255, 255, 255, 0.18);
+}
+
+.workspace-leaf-content[data-type="file-explorer"] .nav-file-title.is-active,
+.workspace-leaf-content[data-type="file-explorer"] .nav-file-title.is-active:hover {
+  background-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  color: #ffffff;
+}
+
+.workspace-leaf-content[data-type="file-explorer"] .nav-file-title.is-active .nav-file-title-content {
+  color: #ffffff;
+}
+
+/* --- File explorer: smaller type ----------------------------------------- */
+.workspace-leaf-content[data-type="file-explorer"] {
+  --nav-item-size: 0.8125rem;
+}
+
+/* --- File explorer: expand/collapse chevrons in accent red (folder icons stay grey) */
+.workspace-leaf-content[data-type="file-explorer"] {
+  --nav-collapse-icon-color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --nav-collapse-icon-color-collapsed: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+}
+
+.workspace-leaf-content[data-type="file-explorer"] .nav-folder-title .collapse-icon,
+.workspace-leaf-content[data-type="file-explorer"] .nav-folder-title .collapse-icon .svg-icon {
+  color: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  stroke: currentColor;
+}
+
+/* --- All sidebar panes: smaller type (search, bookmarks, tags, outline, backlinks, ...) */
+:is(.mod-left-split, .mod-right-split) .workspace-leaf-content {
+  --nav-item-size: 0.8125rem;
+}
+
+:is(.mod-left-split, .mod-right-split) .workspace-leaf-content :is(.tree-item-inner, .search-result-file-title, .search-result-file-match, .backlink-pane, .outline-heading) {
+  font-size: 0.8125rem;
+}
+
+/* Selected buttons: subtle white fill behind the white icon */
+body.bearish-explorer-bg :is(.mod-left-split, .mod-right-split) :is(.clickable-icon, .workspace-tab-header).is-active,
+body.bearish-panes-bg .workspace-split.mod-root :is(.clickable-icon, .workspace-tab-header).is-active,
+body.bearish-ribbon-bg .workspace-ribbon :is(.side-dock-ribbon-action, .clickable-icon).is-active {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* --- Top-left corner (above the ribbon / traffic-light area) ------------- */
+body.bearish-ribbon-bg .workspace-ribbon.mod-left::before,
+body.bearish-ribbon-bg .workspace-ribbon.mod-left.is-collapsed::before,
+body.bearish-ribbon-bg .titlebar-button-container.mod-left,
+body.bearish-ribbon-bg .workspace-tabs.mod-top-left-space .workspace-tab-header-container,
+body.bearish-ribbon-bg .workspace-tabs.mod-top-left-space .workspace-tab-header-container-inner {
+  background-color: var(--bearish-explorer-bg-color, #282C2E);
+  border-color: transparent;
+}
+
+body.bearish-ribbon-bg .titlebar-button-container.mod-left,
+body.bearish-ribbon-bg .workspace-ribbon.mod-left {
+  --icon-color: #b6bcbf;
+  --icon-color-hover: #ffffff;
+}
+
+/* --- Top row / title bar (opt-in); note tabs keep the editor background --- */
+body.bearish-titlebar-bg {
+  --titlebar-background: var(--bearish-explorer-bg-color, #282C2E);
+  --titlebar-background-focused: var(--bearish-explorer-bg-color, #282C2E);
+  --titlebar-text-color: #838b8f;
+  --titlebar-text-color-focused: #b6bcbf;
+  --titlebar-text-color-highlighted: #ffffff;
+}
+
+body.bearish-titlebar-bg :is(.titlebar, .titlebar-inner, .titlebar-button-container, .titlebar-text) {
+  background-color: var(--bearish-explorer-bg-color, #282C2E);
+  border-color: transparent;
+}
+
+body.bearish-titlebar-bg :is(.titlebar, .titlebar-button-container) {
+  --icon-color: #b6bcbf;
+  --icon-color-hover: #ffffff;
+  --icon-color-focused: #ffffff;
+  --background-modifier-hover: rgba(255, 255, 255, 0.1);
+}
+
+body.bearish-titlebar-bg .workspace-ribbon.mod-left::before,
+body.bearish-titlebar-bg .workspace-tabs.mod-top-left-space .workspace-tab-header-container,
+body.bearish-titlebar-bg .workspace-tabs.mod-top-left-space .workspace-tab-header-container-inner,
+body.bearish-titlebar-bg .mod-right-split .workspace-tab-header-container,
+body.bearish-titlebar-bg .mod-right-split .workspace-tab-header-container-inner {
+  background-color: var(--bearish-explorer-bg-color, #282C2E);
+  border-color: transparent;
+}
+
+body.bearish-titlebar-bg .workspace-split.mod-root .workspace-tab-header-container,
+body.bearish-titlebar-bg .workspace-split.mod-root .workspace-tab-header-container-inner {
+  background-color: var(--background-primary);
+}
+
+/* --- Note tab bar (opt-in): coloured, light labels and icons ------------- */
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header-container,
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header-container-inner {
+  background-color: var(--bearish-explorer-bg-color, #282C2E);
+  --tab-text-color: #838b8f;
+  --tab-text-color-focused: #b6bcbf;
+  --tab-text-color-active: #ffffff;
+  --tab-text-color-focused-active: #ffffff;
+  --icon-color: #b6bcbf;
+  --icon-color-hover: #ffffff;
+  --icon-color-focused: #ffffff;
+  --icon-color-active: #ffffff;
+  --tab-outline-color: rgba(255, 255, 255, 0.12);
+  --tab-divider-color: rgba(255, 255, 255, 0.12);
+  --background-modifier-hover: rgba(255, 255, 255, 0.08);
+}
+
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header:is(:hover, .is-active) {
+  --tab-text-color: #ffffff;
+  --tab-text-color-focused: #ffffff;
+  color: #ffffff;
+}
+
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header.is-active {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header:is(:hover, .is-active) :is(.svg-icon, .workspace-tab-header-inner-title) {
+  color: #ffffff;
+  stroke: currentColor;
+}
+
+/* Note tabs on the coloured tab bar: selected = white with dark text, others = darker with lighter text */
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header {
+  --bearish-tab-dark: var(--bearish-explorer-bg-color, #282C2E);
+  background-color: color-mix(in srgb, var(--bearish-tab-dark) 65%, #000000);
+  --tab-text-color: #b6bcbf;
+  --tab-text-color-focused: #b6bcbf;
+  --icon-color: #b6bcbf;
+  color: #b6bcbf;
+  box-shadow: none;
+}
+
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header:hover:not(.is-active) {
+  background-color: color-mix(in srgb, var(--bearish-tab-dark) 75%, #000000);
+  color: #ffffff;
+  --tab-text-color: #ffffff;
+  --tab-text-color-focused: #ffffff;
+}
+
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+  background-color: #ffffff;
+  color: var(--bearish-explorer-bg-color, #282C2E);
+  --tab-text-color: var(--bearish-explorer-bg-color, #282C2E);
+  --tab-text-color-focused: var(--bearish-explorer-bg-color, #282C2E);
+  --tab-text-color-active: var(--bearish-explorer-bg-color, #282C2E);
+  --tab-text-color-focused-active: var(--bearish-explorer-bg-color, #282C2E);
+  --icon-color: var(--bearish-explorer-bg-color, #282C2E);
+  --icon-color-hover: var(--bearish-explorer-bg-color, #282C2E);
+  --icon-color-active: var(--bearish-explorer-bg-color, #282C2E);
+}
+
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active :is(.svg-icon, .workspace-tab-header-inner-title, .workspace-tab-header-inner-close-button) {
+  color: var(--bearish-explorer-bg-color, #282C2E);
+  stroke: currentColor;
+}
+
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header:not(.is-active) :is(.workspace-tab-header-inner-title, .svg-icon) {
+  color: inherit;
+}
+
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header :is(.workspace-tab-header-inner, .workspace-tab-header-inner:hover) {
+  background-color: transparent;
+}
+
+/* Coloured tab bar: accent underline on the active (white) tab */
+body.bearish-tabbar-bg .workspace-split.mod-root .workspace-tab-header-container .workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+}

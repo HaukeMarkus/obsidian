@@ -1,0 +1,9 @@
+{
+  "name": "Bearish",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "author": "Hauke Kröger",
+  "authorUrl": "https://github.com/haukemarkus/obsidian/themes/Bearish",
+  "screenshot": "bearish.png",
+  "modes": ["light"]
+}
