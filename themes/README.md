@@ -2,7 +2,7 @@
 
 A calm, paper-white **light theme** for [Obsidian](https://obsidian.md), inspired by the writing experience of the Bear app and its Red Graphite palette.
 
-![Bearish screenshot](screenshot.png)
+![Bearish screenshot](bearish.png)
 
 ## Features
 
